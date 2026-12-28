@@ -1,0 +1,31 @@
+name: CardScope
+options:
+  deploymentTarget:
+    iOS: "16.2"
+targets:
+  CardScope:
+    type: application
+    platform: iOS
+    sources: [App, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.cardscope.prototype
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_NSSupportsLiveActivities: YES
+        SWIFT_VERSION: "5.0"
+    dependencies:
+      - target: CardScopeWidget
+        embed: true
+  CardScopeWidget:
+    type: app-extension
+    platform: iOS
+    sources: [Widget, Shared]
+    info:
+      path: Widget/Info.plist
+      properties:
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.cardscope.prototype.widget
+        SWIFT_VERSION: "5.0"
