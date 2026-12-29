@@ -12,6 +12,8 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.cardscope.prototype
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_NSSupportsLiveActivities: YES
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: "Listen to spoken card names during an audio test."
+        INFOPLIST_KEY_NSSpeechRecognitionUsageDescription: "Recognize spoken Pokemon product names on device."
         SWIFT_VERSION: "5.0"
     dependencies:
       - target: CardScopeWidget
