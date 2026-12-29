@@ -1,0 +1,18 @@
+workflows:
+  cardscope-ios:
+    name: CardScope iOS simulator test
+    max_build_duration: 20
+    environment:
+      xcode: latest
+    scripts:
+      - name: Generate Xcode project
+        script: |
+          cd CardScope-starter
+          command -v xcodegen >/dev/null || brew install xcodegen
+          xcodegen generate
+      - name: Compile without signing
+        script: |
+          cd CardScope-starter
+          xcodebuild -project CardScope.xcodeproj -scheme CardScope -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+    artifacts:
+      - CardScope-starter/build/Build/Products/Debug-iphonesimulator/*.app
